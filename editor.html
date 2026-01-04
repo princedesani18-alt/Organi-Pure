@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Editor</title><link rel="stylesheet" href="assets/styles.css"/></head>
+<body><header><div class="container"><div class="nav">
+<a class="brand" href="index.html"><span class="logo"></span><span data-brand="name">YourBrand</span></a>
+<nav class="links" aria-label="Primary"><a href='shop.html' data-key='nav.shop' style=''>Shop</a><a href='story.html' data-key='nav.ourStory' style=''>Our Story</a><a href='impact.html' data-key='nav.impact' style=''>Impact</a><a href='faq.html' data-key='nav.faq' style=''>FAQ</a><a href='contact.html' data-key='nav.contact' style=''>Contact</a></nav>
+<div class="actions">
+<button class="btn ghost menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+<a class="btn" href="contact.html">Find a Store</a>
+<a class="btn primary" href="shop.html">Shop Now</a>
+</div></div><div class="mobile" id="mobileNav"><a href='shop.html' data-key='nav.shop'>Shop</a>
+<a href='story.html' data-key='nav.ourStory'>Our Story</a>
+<a href='impact.html' data-key='nav.impact'>Impact</a>
+<a href='faq.html' data-key='nav.faq'>FAQ</a>
+<a href='contact.html' data-key='nav.contact'>Contact</a></div></div></header><main><div class="pagehead"><div class="container"><h1>Site Editor (No‑Code)</h1><div class="breadcrumb">Home / Editor</div></div></div>
+<section><div class="container">
+<div class="notice">Edit <b>site.json</b> below. Click <b>Save to Preview</b> to update all pages (stored in your browser). Then <b>Download site.json</b> and replace <code>content/site.json</code> on your live server.</div>
+<div class="divider"></div>
+<div class="editor">
+<div class="prose"><h2>site.json</h2><p>Edit brand name, headlines, products, etc.</p>
+<textarea id="jsonBox" spellcheck="false"></textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<button class="btn primary" id="saveBtn" type="button">Save to Preview</button>
+<button class="btn" id="downloadBtn" type="button">Download site.json</button>
+<label class="btn" for="uploadFile" style="cursor:pointer">Upload site.json</label>
+<input id="uploadFile" type="file" accept="application/json" style="display:none"/>
+<a class="btn" href="index.html">Back to Home</a>
+</div>
+<p class="small" style="margin-top:10px">Preview uses localStorage. For “live” edits, upload the JSON to hosting.</p>
+</div>
+<div class="prose"><h2>Make it live</h2>
+<div class="kv"><b>cPanel hosting</b><span>Upload folder contents to <code>public_html/</code>.</span></div><div style="height:10px"></div>
+<div class="kv"><b>GitHub Pages</b><span>Push to repo → enable Pages → live URL.</span></div><div style="height:10px"></div>
+<div class="kv"><b>Shopify / WooCommerce</b><span>Use this design; we can convert to theme/sections for real checkout.</span></div>
+</div>
+</div></div></section>
+<script>(async function(){
+const cacheKey="SITE_CONTENT_V1";
+const box=document.getElementById('jsonBox');
+const saveBtn=document.getElementById('saveBtn');
+const downloadBtn=document.getElementById('downloadBtn');
+const uploadFile=document.getElementById('uploadFile');
+async function loadDefault(){try{const res=await fetch('content/site.json',{cache:'no-store'});return res.ok?await res.text():'{}';}catch(e){return'{}';}}
+box.value=localStorage.getItem(cacheKey)||await loadDefault();
+function parse(txt){try{return [true,JSON.parse(txt)];}catch(e){return [false,e.message];}}
+saveBtn.addEventListener('click',()=>{const [ok,p]=parse(box.value); if(!ok){alert("JSON error:\n"+p); return;}
+localStorage.setItem(cacheKey,JSON.stringify(p,null,2)); alert("Saved! Open Home/Shop/etc. to see updates.");});
+downloadBtn.addEventListener('click',()=>{const [ok,p]=parse(box.value); if(!ok){alert("JSON error:\n"+p); return;}
+const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'}); const a=document.createElement('a');
+a.href=URL.createObjectURL(blob); a.download='site.json'; a.click(); URL.revokeObjectURL(a.href);});
+uploadFile.addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0]; if(!f) return; box.value=await f.text();});
+})();</script></main><footer><div class="container"><div class="foot">
+<div><div class="brand" style="margin-bottom:10px"><span class="logo"></span><span style="font-weight:950" data-brand="name">YourBrand</span></div>
+<div class="small" data-key="footer.blurb">Replace this footer copy with your company address, support email, and short mission statement.</div></div>
+<div><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html#bundles">Bundles</a><a href="shop.html#subscribe">Subscriptions</a></div>
+<div><h4>Company</h4><a href="story.html">About</a><a href="impact.html">Impact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Support</h4><a href="contact.html">Contact</a><a href="shipping.html">Shipping</a><a href="privacy.html">Privacy</a></div>
+</div><div class="divider"></div><div class="fine">© <span id="year"></span> <span data-brand="name">YourBrand</span>. All rights reserved.</div></div></footer>
+<script src="assets/app.js"></script></body></html>

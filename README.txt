@@ -1,0 +1,1 @@
+Upload this folder to hosting (public_html) or GitHub Pages. Edit content in content/site.json or use editor.html.
